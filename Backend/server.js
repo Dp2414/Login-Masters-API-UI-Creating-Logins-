@@ -14,7 +14,7 @@ app.use(cors({
 app.use(express.json())
 app.use(cookieParser())
 mongoose.connect(
-  "mongodb+srv://dpdp8311:dpdp8311@cluster0.5ysqydm.mongodb.net/TableDetails"
+  "mongodb+srv://.mongodb.net/TableDetails"
 ).then(() => {
     console.log("connected to database")
 }).catch((e) => {
