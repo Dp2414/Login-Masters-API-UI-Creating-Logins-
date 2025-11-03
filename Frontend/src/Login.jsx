@@ -21,16 +21,12 @@ const Login = ({ setAuthorized }) => {
     try {
       const response = await axios.post(
         "http://localhost:5000/login",
-        credentials
+        credentials,
+        { withCredentials: true }
       );
       if (response.data.message === "Login successful") {
-      
-         
-            const token = "fake-jwt-token";
-            localStorage.setItem("auth", token);
-            setAuthorized(true);
-            navigate("/home", { replace: true });
-
+        setAuthorized(true);
+        navigate("/home", { replace: true });
       }
     } catch (error) {
       console.log(error.response.data.message);
@@ -44,7 +40,7 @@ const Login = ({ setAuthorized }) => {
     setError('');
 
     try {
-      await axios.post("http://localhost:5000/signup", signupData);
+      await axios.post("http://localhost:5000/signup", signupData, { withCredentials: true });
       alert("Signup successful! Please login.");
       setIsSignup(false);
       setSignupData({ name: "", email: "", password: "", phone: "" });
